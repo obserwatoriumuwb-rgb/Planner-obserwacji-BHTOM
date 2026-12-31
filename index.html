@@ -36,7 +36,7 @@ function run(){
  const C=vis.map(o=>vis.map((_,j)=>{const a=[0,.25,.5,.75,1].map(f=>alt(o,t0+(j+f)*slot));return a.every(fits)?1/Math.sin(a[2]*R):1e6}));
  obj.forEach(o=>o.t=null);if(n)assign(C).forEach((i,j)=>{if(C[i][j]<1e6)vis[i].t=t0+j*slot});
  const seq=obj.filter(o=>o.t!=null).sort((a,b)=>a.t-b.t),rest=obj.filter(o=>o.t==null);
- out=[['No','Start UT','name','classification','mag_last','score','min_airmass','ra','dec','description','Alt at start','Airmass',...H.map(x=>'Alt '+clock(x)+' UT')]];
+ out=[['No','Name','classification','MAG','score','min_airmass','RA','DEC','description','Alt at start','Airmass',...H.map(x=>'Alt '+clock(x)+' UT')]];
  seq.concat(rest).forEach((o,i)=>{const s=o.t!=null,a=s?alt(o,o.t):0;out.push([s?i+1:'',s?clock(o.t):'not scheduled',o.name,o.g('classification'),o.g('mag_last'),o.g('score'),o.g('min_airmass'),o.ras,o.decs,o.g('description'),s?a.toFixed(2):'',s?(1/Math.sin(a*R)).toFixed(3):'',...H.map(x=>alt(o,x).toFixed(2))])});
  const tb=$('tab');tb.textContent='';out.forEach((r,i)=>{const tr=tb.insertRow();r.forEach((v,k)=>{const c=tr.appendChild(document.createElement(i?'td':'th'));c.textContent=v;if(i&&k>11&&!fits(+v))c.className='lo'})});
  $('msg').textContent=`Objects: ${obj.length}, scheduled: ${seq.length}, not scheduled: ${rest.length}. Slot per object: ${(slot*60).toFixed(2)} min.`;return {t0,seq:seq.length}}
